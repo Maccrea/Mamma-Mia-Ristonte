@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | Mamma Mia Ristorante</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Mamma Mia</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="rewards.html">Rewards</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="order.html">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="section-title">Place Your Order</h2>
+        <div class="order-form">
+            <div id="errorContainer" class="error-message"></div>
+            
+            <form id="mammaMiaForm">
+                
+                <div class="form-group radio-group">
+                    <label style="display:block; margin-bottom: 10px; color: var(--gold);">Service Option</label>
+                    <input type="radio" id="pickup" name="service" value="Pick-up">
+                    <label for="pickup" style="margin-right: 20px;">Pick-up</label>
+                    
+                    <input type="radio" id="delivery" name="service" value="Delivery">
+                    <label for="delivery">Delivery</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">Distinguished Guest Name</label>
+                    <input type="text" id="customerName" name="customerName" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Contact Number</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="chosenMenu">Gastronomic Selection</label>
+                    <select id="chosenMenu" name="chosenMenu">
+                        <option value="">-- Await your selection --</option>
+                        <option value="Margherita Pizza">Classic Margherita Pizza - $15</option>
+                        <option value="Spaghetti Carbonara">Spaghetti Carbonara - $18</option>
+                        <option value="Truffle Risotto">Black Truffle Risotto - $24</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label style="display:block; margin-bottom: 10px; color: var(--gold);">Refinements & Additions</label>
+                    <div style="margin-bottom: 10px;">
+                        <input type="checkbox" id="extraTopping" name="extraTopping" value="Yes">
+                        <label for="extraTopping">Add freshly grated Truffle / Extra Toppings (+$5)</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="utensils" name="utensils" value="Yes">
+                        <label for="utensils">Include premium biodegradable utensils</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" name="paymentMethod">
+                        <option value="">-- Choose payment method --</option>
+                        <option value="Credit Card">Exclusive Credit Card</option>
+                        <option value="DANA">DANA E-Wallet</option>
+                        <option value="blu by BCA">blu by BCA Digital</option>
+                        <option value="Cash">Cash on Delivery / Pick-up</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirm Order</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mamma Mia Ristorante. The pinnacle of authentic Italian cuisine.</p>
+    </footer>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
