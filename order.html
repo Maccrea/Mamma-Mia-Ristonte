@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order | Mamma Mia Ristorante</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20M17 5v6a5 5 0 0 1-5 5H3.5'/><path d='M12 11H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8'/><path d='M18 2v20'/></svg>">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,13 +28,15 @@
             
             <form id="mammaMiaForm">
                 
-                <div class="form-group radio-group">
-                    <label style="display:block; margin-bottom: 10px; color: var(--gold);">Service Option</label>
-                    <input type="radio" id="pickup" name="service" value="Pick-up">
-                    <label for="pickup" style="margin-right: 20px;">Pick-up</label>
-                    
-                    <input type="radio" id="delivery" name="service" value="Delivery">
-                    <label for="delivery">Delivery</label>
+                <div class="form-group">
+                    <label class="group-label">Service Option</label>
+                    <div class="toggle-container">
+                        <input type="radio" id="pickup" name="service" value="Pick-up">
+                        <label for="pickup" class="toggle-btn">Pick-up</label>
+                        
+                        <input type="radio" id="delivery" name="service" value="Delivery">
+                        <label for="delivery" class="toggle-btn">Delivery</label>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -49,7 +52,7 @@
                 <div class="form-group">
                     <label for="chosenMenu">Gastronomic Selection</label>
                     <select id="chosenMenu" name="chosenMenu">
-                        <option value="">-- Await your selection --</option>
+                        <option value="" disabled selected>-- Await your selection --</option>
                         <option value="Margherita Pizza">Classic Margherita Pizza - $15</option>
                         <option value="Spaghetti Carbonara">Spaghetti Carbonara - $18</option>
                         <option value="Truffle Risotto">Black Truffle Risotto - $24</option>
@@ -57,12 +60,12 @@
                 </div>
 
                 <div class="form-group checkbox-group">
-                    <label style="display:block; margin-bottom: 10px; color: var(--gold);">Refinements & Additions</label>
-                    <div style="margin-bottom: 10px;">
+                    <label class="group-label">Refinements & Additions</label>
+                    <div class="checkbox-item">
                         <input type="checkbox" id="extraTopping" name="extraTopping" value="Yes">
                         <label for="extraTopping">Add freshly grated Truffle / Extra Toppings (+$5)</label>
                     </div>
-                    <div>
+                    <div class="checkbox-item">
                         <input type="checkbox" id="utensils" name="utensils" value="Yes">
                         <label for="utensils">Include premium biodegradable utensils</label>
                     </div>
@@ -71,7 +74,7 @@
                 <div class="form-group">
                     <label for="paymentMethod">Payment Method</label>
                     <select id="paymentMethod" name="paymentMethod">
-                        <option value="">-- Choose payment method --</option>
+                        <option value="" disabled selected>-- Choose payment method --</option>
                         <option value="Credit Card">Exclusive Credit Card</option>
                         <option value="DANA">DANA E-Wallet</option>
                         <option value="blu by BCA">blu by BCA Digital</option>

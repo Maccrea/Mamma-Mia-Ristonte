@@ -12,49 +12,46 @@ document.addEventListener("DOMContentLoaded", function() {
         const paymentMethod = document.getElementById("paymentMethod").value;
         const errorContainer = document.getElementById("errorContainer");
         
+        // Reset Error Container
         errorContainer.style.display = "none";
         errorContainer.innerHTML = "";
 
         let errors = [];
 
-        if (name === "") {
-            errors.push("Name cannot be empty.");
+        if (!serviceOption) {
+            errors.push("• Please select a service option (Pick-up or Delivery).");
         }
 
-        if (!serviceOption) {
-            errors.push("Please select a service option (Pick-up or Delivery).");
+        if (name === "") {
+            errors.push("• Guest name cannot be empty.");
         }
 
         if (phone === "") {
-            errors.push("Phone number cannot be empty.");
+            errors.push("• Contact number cannot be empty.");
         } else {
-            let isNumeric = true;
-            for (let i = 0; i < phone.length; i++) {
-                if (phone[i] < '0' || phone[i] > '9') {
-                    isNumeric = false;
-                    break;
-                }
-            }
+            let isNumeric = /^\d+$/.test(phone); // Menggunakan regex agar lebih bersih
             if (!isNumeric) {
-                errors.push("Phone number must contain only numbers.");
-            }
-            
-            if (isNumeric && phone.length < 10) {
-                errors.push("Phone number must be at least 10 digits long.");
+                errors.push("• Contact number must contain only numbers.");
+            } else if (phone.length < 10) {
+                errors.push("• Contact number must be at least 10 digits long.");
             }
         }
 
         if (chosenMenu === "") {
-            errors.push("Please select a menu.");
+            errors.push("• Please select a gastronomic selection.");
         }
 
         if (paymentMethod === "") {
-            errors.push("Please select a payment method.");
+            errors.push("• Please select a payment method.");
         }
 
+        // Display Errors or Success
         if (errors.length > 0) {
             errorContainer.style.display = "block";
             errorContainer.innerHTML = errors.join("<br>");
+            
+            // Scroll ke atas form agar error terlihat
+            errorContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
             alert("Order placed successfully! Grazie!");
             orderForm.reset();
