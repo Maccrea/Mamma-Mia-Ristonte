@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    
+    <div id="loader">
+        <div class="loader-content">
+            <span id="loading-percentage">0%</span>
+        </div>
+    </div>
+
     <header>
         <h1>Mamma Mia</h1>
         <nav>
@@ -21,26 +28,46 @@
         </nav>
     </header>
 
-    <main>
-        <h2 class="section-title">Mamma Mia Gold Rewards</h2>
+    <main style="padding-top: 150px;">
+        <h2 class="section-title reveal-up">Mamma Mia Elite Rewards</h2>
+        <p class="section-desc reveal-up" style="margin-bottom: 50px;">Elevate your dining experience. Earn exclusive points with every visit or online order, and unlock unparalleled culinary privileges reserved only for our most esteemed guests.</p>
         
-        <div class="gallery">
-            <div class="card">
-                <img src="assets/welcome drink.png" alt="Welcome Drink Reward">
-                <h3>Brindisi Tier</h3>
+        <div class="gallery" style="margin-bottom: 80px;">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80" alt="Welcome Drink Reward">
+                <h3>Brindisi Tier (Silver)</h3>
                 <p>Receive a complimentary glass of our house-selected Italian sparkling beverage or non-alcoholic classic mocktail upon your anniversary reservation.</p>
             </div>
 
-            <div class="card">
-                <img src="assets/dessert.png" alt="Complimentary Dessert Reward">
-                <h3>Firenze Tier</h3>
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Complimentary Dessert Reward">
+                <h3>Firenze Tier (Gold)</h3>
                 <p>Unlock a complimentary artisanal dessert plate, featuring our signature house-made Tiramisu Classico or Madagascar Vanilla Panna Cotta, on every fifth visit.</p>
             </div>
 
-            <div class="card">
-                <img src="assets/private tasting.png" alt="Private Tasting Reward">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Private Tasting Reward">
                 <h3>Golden Truffle Club</h3>
-                <p>Gain priority reservations for our highly exclusive seasonal tasting menus, accompanied by direct culinary insights from our head chef.</p>
+                <p>Gain priority reservations, complimentary valet, and highly exclusive seasonal tasting menus accompanied by direct culinary insights from our head chef.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal-up">How It Works</h2>
+        <div class="gallery">
+            <div class="card reveal-up" style="background: transparent; border: none; box-shadow: none;">
+                <h3 style="font-size: 32px; color: var(--gold);">1</h3>
+                <h3 style="margin-top: 10px;">Dine & Order</h3>
+                <p>Earn 10 Mamma Mia Points for every $1 spent in our restaurant or through our official online ordering system.</p>
+            </div>
+            <div class="card reveal-up" style="background: transparent; border: none; box-shadow: none;">
+                <h3 style="font-size: 32px; color: var(--gold);">2</h3>
+                <h3 style="margin-top: 10px;">Accumulate</h3>
+                <p>Watch your points grow. Your status automatically upgrades as you reach new milestones within a calendar year.</p>
+            </div>
+            <div class="card reveal-up" style="background: transparent; border: none; box-shadow: none;">
+                <h3 style="font-size: 32px; color: var(--gold);">3</h3>
+                <h3 style="margin-top: 10px;">Savor the Rewards</h3>
+                <p>Redeem your points for complimentary dishes, exclusive merchandise, and unforgettable private dining experiences.</p>
             </div>
         </div>
     </main>
@@ -48,4 +75,6 @@
     <footer>
         <p>&copy; 2026 Mamma Mia Ristorante. The pinnacle of authentic Italian cuisine.</p>
     </footer>
+    <script src="js/script.js"></script>
 </body>
+</html>

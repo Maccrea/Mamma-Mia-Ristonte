@@ -22,6 +22,37 @@ body {
     line-height: 1.8;
 }
 
+body.loading-active {
+    overflow: hidden;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 3s ease;
+}
+
+#loading-percentage {
+    font-family: 'Cinzel', serif;
+    font-size: 5vw;
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+body.loaded #loader {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
 h1, h2, h3 {
     font-family: 'Cinzel', serif;
     font-weight: 400;
@@ -30,19 +61,23 @@ h1, h2, h3 {
 }
 
 header {
-    background-color: rgba(15, 15, 15, 0.95);
-    padding: 30px 50px;
+    background-color: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 25px 50px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(197, 160, 89, 0.2);
-    position: sticky;
+    position: fixed;
+    width: 100%;
     top: 0;
-    z-index: 100;
+    left: 0;
+    z-index: 999;
 }
 
 header h1 {
-    font-size: 28px;
+    font-size: 26px;
     text-transform: uppercase;
 }
 
@@ -65,34 +100,96 @@ nav ul li a:hover {
     color: var(--gold);
 }
 
-/* --- HERO SECTION (INI YANG TADI HILANG) --- */
-.hero {
-    text-align: center;
-    padding: 100px 20px;
-    background: radial-gradient(circle, rgba(26,26,26,1) 0%, rgba(15,15,15,1) 100%);
-    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+main:not(.content-wrapper) {
+    padding: 140px 50px 60px 50px !important;
+    min-height: 70vh;
 }
 
-.hero h2 {
-    font-size: 36px;
+.hero-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+.leaf {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(15px 15px 25px rgba(0,0,0,0.9));
+}
+
+.leaf-left {
+    top: -15%;
+    left: -15%;
+    width: 45vw;
+    max-width: 550px;
+}
+
+.leaf-right {
+    bottom: -15%;
+    right: -15%;
+    width: 50vw;
+    max-width: 650px;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 0 20px;
+    will-change: transform, opacity;
+}
+
+.hero-content h2 {
+    font-size: 56px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.8);
     margin-bottom: 20px;
 }
 
-.hero p {
-    color: var(--text-muted);
-    max-width: 600px;
+.hero-content p {
+    color: var(--text-light);
+    max-width: 700px;
     margin: 0 auto;
+    font-size: 18px;
     font-weight: 300;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.8);
 }
 
-main {
-    padding: 60px 50px;
-    min-height: 70vh;
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    background-color: var(--bg-dark);
+    box-shadow: 0 -20px 50px rgba(0,0,0,0.7);
+}
+
+.philosophy-section, .menu-section, .ingredients-section {
+    padding: 100px 50px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
 }
 
 .section-title {
     text-align: center;
-    font-size: 30px;
+    font-size: 32px;
     margin-bottom: 50px;
     text-transform: uppercase;
 }
@@ -103,16 +200,60 @@ main {
     width: 60px;
     height: 1px;
     background-color: var(--gold);
-    margin: 15px auto 0;
+    margin: 20px auto 0;
 }
 
-/* --- GALLERY & CARD (INI JUGA YANG TADI HILANG) --- */
+.section-desc {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ingredients-grid {
+    display: flex;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ingredient-item {
+    flex: 1;
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid rgba(197, 160, 89, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ingredient-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.ingredient-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
 .gallery {
     display: flex;
     flex-wrap: wrap;
     gap: 30px;
     justify-content: center;
-    margin-bottom: 40px;
 }
 
 .card {
@@ -120,7 +261,7 @@ main {
     border: 1px solid rgba(197, 160, 89, 0.1);
     padding: 20px;
     flex: 1 1 calc(33.333% - 30px);
-    max-width: 400px;
+    max-width: 380px;
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -128,8 +269,9 @@ main {
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-10px);
     border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
 .card img {
@@ -137,7 +279,7 @@ main {
     height: 250px;
     object-fit: cover;
     margin-bottom: 20px;
-    filter: brightness(0.8);
+    filter: brightness(0.85);
     transition: filter 0.3s ease;
 }
 
@@ -153,10 +295,8 @@ main {
 .card p {
     color: var(--text-muted);
     font-size: 14px;
-    margin-bottom: 15px;
 }
 
-/* --- FORM STYLING --- */
 .order-form {
     background: var(--bg-card);
     padding: 50px;
@@ -281,15 +421,13 @@ main {
     color: var(--gold);
     border: 1px solid var(--gold);
     border-radius: 4px;
-    padding: 16px 30px;
+    padding: 16px 35px;
     cursor: pointer;
     font-size: 15px;
     text-transform: uppercase;
     letter-spacing: 2px;
     font-family: 'Cinzel', serif;
     transition: all 0.3s ease;
-    width: 100%;
-    margin-top: 25px;
 }
 
 .btn-submit:hover {
@@ -311,38 +449,50 @@ main {
 }
 
 footer {
-    border-top: 1px solid rgba(197, 160, 89, 0.2);
+    background-color: #080808;
     text-align: center;
-    padding: 40px 20px;
-    margin-top: 40px;
+    padding: 50px 20px;
     font-size: 12px;
     color: var(--text-muted);
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
-@media screen and (max-width: 768px) {
+#pizza3dContainer {
+    position: fixed;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 450px;
+    height: 450px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
     header {
         flex-direction: column;
         padding: 20px;
     }
-    
     nav ul {
         margin-top: 20px;
         flex-wrap: wrap;
         justify-content: center;
         gap: 15px;
     }
-    
-    main {
-        padding: 40px 20px;
+    .ingredients-grid {
+        flex-direction: column;
     }
-
-    .card {
-        flex: 1 1 100%;
+    .hero-wrapper .hero h2 {
+        font-size: 40px;
     }
-
-    .order-form {
-        padding: 30px 20px;
+    main:not(.content-wrapper) {
+        padding: 190px 20px 60px 20px !important;
+    }
+    #pizza3dContainer {
+        width: 250px;
+        height: 250px;
+        right: -10%;
+        opacity: 0.5;
     }
 }

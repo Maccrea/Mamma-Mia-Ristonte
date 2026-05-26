@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    
+    <div id="loader">
+        <div class="loader-content">
+            <span id="loading-percentage">0%</span>
+        </div>
+    </div>
+
     <header>
         <h1>Mamma Mia</h1>
         <nav>
@@ -53,9 +60,13 @@
                     <label for="chosenMenu">Gastronomic Selection</label>
                     <select id="chosenMenu" name="chosenMenu">
                         <option value="" disabled selected>-- Await your selection --</option>
+                        <option value="Bruschetta">Bruschetta al Pomodoro - $12</option>
+                        <option value="Calamari">Calamari Fritti - $16</option>
                         <option value="Margherita Pizza">Classic Margherita Pizza - $15</option>
                         <option value="Spaghetti Carbonara">Spaghetti Carbonara - $18</option>
                         <option value="Truffle Risotto">Black Truffle Risotto - $24</option>
+                        <option value="Ossobuco">Ossobuco alla Milanese - $38</option>
+                        <option value="Tiramisu">Tiramisu Classico - $14</option>
                     </select>
                 </div>
 

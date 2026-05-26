@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    
+    <div id="loader">
+        <div class="loader-content">
+            <span id="loading-percentage">0%</span>
+        </div>
+    </div>
+
     <header>
         <h1>Mamma Mia</h1>
         <nav>
@@ -21,37 +28,78 @@
         </nav>
     </header>
 
-    <main>
-        <h2 class="section-title">Our Menu Collections</h2>
-        
-        <div class="gallery">
-            <div class="card">
-                <img src="assets/pizza.png" alt="Classic Margherita Pizza">
+    <main style="padding-top: 150px;">
+        <h2 class="section-title reveal-up">Antipasti (Starters)</h2>
+        <div class="gallery" style="margin-bottom: 80px;">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80" alt="Bruschetta al Pomodoro">
+                <h3>Bruschetta al Pomodoro</h3>
+                <p>Toasted artisanal ciabatta rubbed with garlic, topped with marinated heirloom tomatoes, fresh basil, and a balsamic glaze.</p>
+                <p><strong>Rp 180.000</strong></p>
+            </div>
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80" alt="Calamari Fritti">
+                <h3>Calamari Fritti</h3>
+                <p>Lightly dusted crispy calamari rings served with house-made lemon aioli and spicy marinara dipping sauce.</p>
+                <p><strong>Rp 240.000</strong></p>
+            </div>
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="Beef Carpaccio">
+                <h3>Beef Carpaccio</h3>
+                <p>Thinly sliced raw prime beef tenderloin, arugula, shaved parmesan, capers, and a drizzle of white truffle oil.</p>
+                <p><strong>Rp 285.000</strong></p>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal-up">Primi Piatti (Pasta & Pizza)</h2>
+        <div class="gallery" style="margin-bottom: 80px;">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Classic Margherita Pizza">
                 <h3>Classic Margherita</h3>
                 <p>San Marzano tomatoes, fresh mozzarella di bufala, extra virgin olive oil, and fresh basil leaves on a wood-fired artisanal crust.</p>
-                <p><strong>$15.00</strong></p>
+                <p><strong>Rp 225.000</strong></p>
             </div>
-
-            <div class="card">
-                <img src="assets/carbonara.png" alt="Spaghetti Carbonara">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1611270629569-8b357cb88da9?auto=format&fit=crop&w=800&q=80" alt="Spaghetti Carbonara">
                 <h3>Spaghetti Carbonara</h3>
-                <p>Handmade egg pasta tossed with crispy cured guanciale, velvety pecorino romano cheese, and farm-fresh egg yolks finished with cracked black pepper.</p>
-                <p><strong>$18.00</strong></p>
+                <p>Handmade egg pasta tossed with crispy cured guanciale, velvety pecorino romano cheese, and farm-fresh egg yolks.</p>
+                <p><strong>Rp 270.000</strong></p>
             </div>
-
-            <div class="card">
-                <img src="assets/black truffle.png" alt="Black Truffle Risotto">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=800&q=80" alt="Black Truffle Risotto">
                 <h3>Black Truffle Risotto</h3>
-                <p>Acquerello carnaroli rice slowly cooked with rich wild mushroom broth, mantecato with premium butter, parmigiano reggiano, and shaved black truffles.</p>
-                <p><strong>$24.00</strong></p>
+                <p>Acquerello carnaroli rice slowly cooked with rich wild mushroom broth, mantecato with premium butter and shaved black truffles.</p>
+                <p><strong>Rp 360.000</strong></p>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal-up">Secondi & Dolci (Mains & Desserts)</h2>
+        <div class="gallery" style="margin-bottom: 80px;">
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Ossobuco alla Milanese">
+                <h3>Ossobuco alla Milanese</h3>
+                <p>Slow-braised veal shank in a rich wine and tomato reduction, served over saffron-infused risotto.</p>
+                <p><strong>Rp 570.000</strong></p>
+            </div>
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80" alt="Classic Tiramisu">
+                <h3>Tiramisu Classico</h3>
+                <p>Layers of espresso-soaked ladyfingers and mascarpone cream, dusted with premium dark cocoa powder.</p>
+                <p><strong>Rp 210.000</strong></p>
+            </div>
+            <div class="card reveal-up">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" alt="Panna Cotta">
+                <h3>Vanilla Panna Cotta</h3>
+                <p>Silky Madagascar vanilla bean custard served with a tart mixed berry compote and mint garnish.</p>
+                <p><strong>Rp 180.000</strong></p>
             </div>
         </div>
 
         <div class="gallery">
-            <div class="card">
+            <div class="card reveal-up" style="max-width: 600px;">
                 <h3>Ready to Dine?</h3>
                 <p>Click below to seamlessly customize and finalize your gastronomic selection for pick-up or delivery.</p>
-                <a href="order.html">
+                <a href="order.html" style="text-decoration: none; margin-top: 15px; display: inline-block;">
                     <button class="btn-submit">Proceed to Order Page</button>
                 </a>
             </div>
@@ -61,5 +109,6 @@
     <footer>
         <p>&copy; 2026 Mamma Mia Ristorante. The pinnacle of authentic Italian cuisine.</p>
     </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>
